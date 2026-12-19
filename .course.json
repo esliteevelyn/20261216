@@ -1,0 +1,154 @@
+{
+  "coachVersion": "2.2",
+  "courseId": "h5p-p5",
+  "week": "H5P-6",
+  "assignment": "H5P 萬用專案",
+  "title": "H5P × p5.js 萬用專案：任何 H5P 題型都能接",
+  "deadline": "2027-01-31",
+  "repoName": "20261216",
+  "scaffold": "full",
+  "requiredFiles": [
+    "index.html",
+    "sketch.js",
+    "bridge.js",
+    "style.css",
+    "h5p/main/h5p.json"
+  ],
+  "acceptance": [
+    "當我開啟網頁，應該看到我自己的 H5P，沒有黃色檢查報告",
+    "當我執行 node tools/h5p.mjs check，應該看到「✅ 全部通過」",
+    "當我在 H5P 換頁或作答，應該看到 p5.js 跟著改變",
+    "當我點 p5.js 的頁籤或按鈕，應該看到 H5P 跳頁或重來",
+    "當我按匯出，應該下載 CSV"
+  ],
+  "cards": [
+    {
+      "name": "學習1：放入我的 H5P，請 AI 補齊函數庫",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "我從 Lumi（或 H5P 網站）匯出了一個「（填題型，例如：拖放題）」的 .h5p，請帶我把它放進 h5p/main，並依照檢查報告補齊缺少的函數庫"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "content": {
+          "example": "我會貼上「H5P 載入檢查報告」或 node tools/h5p.mjs check 的結果（整段複製）"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。所有 H5P 內容共用 h5p/libraries；函數庫資料夾名稱必須是「機器名稱-主版本.次版本」（例如 H5P.MultiChoice-1.16），而且要和 h5p.json 寫的版本一模一樣；content.json 用到的每一個函數庫都要列在 h5p.json 的 preloadedDependencies，否則會出現 Unable to find constructor。不要修改、也不要自己寫或猜 h5p/libraries 裡的程式碼；缺函數庫時請告訴我要從哪種 .h5p 匯入，並用 node tools/h5p.mjs 檢查。H5P 會放在 iframe 裡：bridge.js 已經監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改 H5P 樣式要寫在 h5p-fix.css。這一步只能修改 h5p/main/h5p.json；請先告訴我要執行哪些指令（例如 node tools/h5p.mjs import 檔名.h5p），再根據我貼上的報告說明下一步",
+          "hint": "已預先寫好 H5P 與函數庫的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我開啟網頁，應該看到我的 H5P，而且下方沒有出現「H5P 載入檢查」黃色報告\n當我執行 node tools/h5p.mjs check，應該看到「✅ 全部通過」"
+        }
+      }
+    },
+    {
+      "name": "學習2：H5P → p5.js（依我的題型串接）",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "H5P 換頁／作答時，p5.js 畫面跟著改變：換到第幾頁就畫第幾段的動畫，答對答錯有不同效果"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "interaction": {
+          "example": "bridge.js 已經把所有題型包成 on('page')、on('answer')、on('time')；我的題型是「（填題型）」，如果 bridge.js 還沒支援這個題型的換頁，請在 bridge.js 的 attach() 補上這個題型的寫法"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。所有 H5P 內容共用 h5p/libraries；函數庫資料夾名稱必須是「機器名稱-主版本.次版本」（例如 H5P.MultiChoice-1.16），而且要和 h5p.json 寫的版本一模一樣；content.json 用到的每一個函數庫都要列在 h5p.json 的 preloadedDependencies，否則會出現 Unable to find constructor。不要修改、也不要自己寫或猜 h5p/libraries 裡的程式碼；缺函數庫時請告訴我要從哪種 .h5p 匯入，並用 node tools/h5p.mjs 檢查。H5P 會放在 iframe 裡：bridge.js 已經監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改 H5P 樣式要寫在 h5p-fix.css。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 與函數庫的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我在 H5P 換到第 2 頁，應該看到 p5.js 的標題換成第 2 頁的名稱\n當我答錯 1 題，應該看到 p5.js 出現紅色提示"
+        }
+      }
+    },
+    {
+      "name": "學習3：p5.js → H5P（按 p5.js 控制 H5P）",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "p5.js 上的頁籤或按鈕可以控制 H5P：跳頁、重新作答、顯示答案"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "interaction": {
+          "example": "用 H5PBridge.goTo(i)、reset()、showSolutions()；p5.js 不需要知道是哪一種題型"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。所有 H5P 內容共用 h5p/libraries；函數庫資料夾名稱必須是「機器名稱-主版本.次版本」（例如 H5P.MultiChoice-1.16），而且要和 h5p.json 寫的版本一模一樣；content.json 用到的每一個函數庫都要列在 h5p.json 的 preloadedDependencies，否則會出現 Unable to find constructor。不要修改、也不要自己寫或猜 h5p/libraries 裡的程式碼；缺函數庫時請告訴我要從哪種 .h5p 匯入，並用 node tools/h5p.mjs 檢查。H5P 會放在 iframe 裡：bridge.js 已經監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改 H5P 樣式要寫在 h5p-fix.css。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 與函數庫的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我點 p5.js 的第 3 個頁籤，應該看到 H5P 跳到第 3 頁\n當我按「重新作答」，應該看到 H5P 和得分都歸零"
+        }
+      }
+    },
+    {
+      "name": "學習4：作答紀錄、總分與 CSV",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "作答紀錄放在下方，同一題只算最後一次，最後顯示總分，可以匯出 CSV"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "content": {
+          "example": "容器題型（互動簡報、互動書、互動影片、題組、分支情境）自己也會發出作答紀錄，只處理真正的題目，避免紀錄重複"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。所有 H5P 內容共用 h5p/libraries；函數庫資料夾名稱必須是「機器名稱-主版本.次版本」（例如 H5P.MultiChoice-1.16），而且要和 h5p.json 寫的版本一模一樣；content.json 用到的每一個函數庫都要列在 h5p.json 的 preloadedDependencies，否則會出現 Unable to find constructor。不要修改、也不要自己寫或猜 h5p/libraries 裡的程式碼；缺函數庫時請告訴我要從哪種 .h5p 匯入，並用 node tools/h5p.mjs 檢查。H5P 會放在 iframe 裡：bridge.js 已經監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改 H5P 樣式要寫在 h5p-fix.css。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 與函數庫的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我同一題答兩次，應該看到總分只算最後一次\n當我按匯出，應該下載 CSV，用 Excel 打開中文不會亂碼"
+        }
+      }
+    },
+    {
+      "name": "修正：H5P 沒出現或出現錯誤訊息",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "H5P 沒有出現（或出現錯誤），請依照我貼上的錯誤訊息找出原因並修正"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "content": {
+          "example": "我會貼上：F12 Console 的紅字（整段）、網頁下方的 H5P 載入檢查報告、node tools/h5p.mjs check 的結果"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。所有 H5P 內容共用 h5p/libraries；函數庫資料夾名稱必須是「機器名稱-主版本.次版本」（例如 H5P.MultiChoice-1.16），而且要和 h5p.json 寫的版本一模一樣；content.json 用到的每一個函數庫都要列在 h5p.json 的 preloadedDependencies，否則會出現 Unable to find constructor。不要修改、也不要自己寫或猜 h5p/libraries 裡的程式碼；缺函數庫時請告訴我要從哪種 .h5p 匯入，並用 node tools/h5p.mjs 檢查。H5P 會放在 iframe 裡：bridge.js 已經監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改 H5P 樣式要寫在 h5p-fix.css。請先判斷是哪一種問題：Unexpected token '<'（路徑錯，讀到 404 網頁）、Unable to find constructor（h5p.json 沒列或缺函數庫）、404 某個函數庫（資料夾版本號不同）、Video format not supported（影片路徑或格式）；只修改有問題的檔案",
+          "hint": "已預先寫好 H5P 與函數庫的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我重新整理網頁，應該看到 H5P 正常出現，F12 Console 沒有紅字"
+        }
+      }
+    }
+  ],
+  "checklist": [
+    "h5p/main 是我自己的內容（不是範例）",
+    "node tools/h5p.mjs check 全部通過",
+    "影片、圖片都放在 h5p/main/content 裡（沒有外部網址）",
+    "雙向串接都正常",
+    "總分正確、CSV 不亂碼",
+    "手機寬度不會左右捲動"
+  ]
+}

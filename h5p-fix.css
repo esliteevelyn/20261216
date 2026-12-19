@@ -1,0 +1,5 @@
+/* h5p-fix.css：H5P 在 iframe 裡，外面的 style.css 管不到，要改 H5P 的樣式寫在這裡 */
+/* 作答結果清單不要被切掉 */
+.h5p-theme-results-list, .h5p-theme-results-list-container { max-height: none !important; overflow: visible !important; }
+/* 中文字型 */
+.h5p-content { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
